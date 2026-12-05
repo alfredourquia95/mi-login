@@ -1,6 +1,6 @@
 {
   "name": "mi-login",
-  "id": "com.example.milogin",
+  "id": "com.alfredourquia.milogin",
   "version": "1.0.0",
   "build": 1,
   "dependencies": {

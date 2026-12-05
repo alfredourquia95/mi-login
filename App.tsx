@@ -1,5 +1,5 @@
-import { signal, mount, View } from "nsh";
-import { Input } from "nsh/base";
+import { signal, mount, View, Text } from "nsh";
+import { Input, Button } from "nsh/base";
 import { Auth } from "mi-login-native"; // Importa tu lógica en Rust
 
 function LoginScreen() {
@@ -19,7 +19,6 @@ function LoginScreen() {
       error.set(result.error);
     } else {
       console.log("✅ Login validado correctamente desde Rust");
-      // Aquí podrías navegar a otra pantalla
     }
     
     isLoading.set(false);
@@ -27,10 +26,10 @@ function LoginScreen() {
 
   return (
     <View class="flex flex-col p-6 pt-24 gap-5 bg-background h-full">
-      <text class="text-3xl font-bold text-foreground mb-4">Bienvenido</text>
+      <Text class="text-3xl font-bold text-foreground mb-4">Bienvenido</Text>
       
       <View class="flex flex-col gap-2">
-        <text class="text-sm font-medium text-muted-foreground">Correo electrónico</text>
+        <Text class="text-sm font-medium text-muted-foreground">Correo electrónico</Text>
         <Input
           value={email()}
           onChange={({ value }) => email.set(value)}
@@ -42,7 +41,7 @@ function LoginScreen() {
       </View>
 
       <View class="flex flex-col gap-2">
-        <text class="text-sm font-medium text-muted-foreground">Contraseña</text>
+        <Text class="text-sm font-medium text-muted-foreground">Contraseña</Text>
         <Input
           value={password()}
           onChange={({ value }) => password.set(value)}
@@ -55,16 +54,16 @@ function LoginScreen() {
       </View>
 
       {error() && (
-        <text class="text-sm text-red-500 font-medium">{error()}</text>
+        <Text class="text-sm text-red-500 font-medium">{error()}</Text>
       )}
 
-      <button
+      <Button
         onPress={handleLogin}
         disabled={isLoading()}
         class="mt-4 p-3 bg-primary text-primary-foreground rounded-lg font-semibold active:opacity-80 disabled:opacity-50"
       >
-        {isLoading() ? "Validando..." : "Iniciar Sesión"}
-      </button>
+        <Text>{isLoading() ? "Validando..." : "Iniciar Sesión"}</Text>
+      </Button>
     </View>
   );
 }
