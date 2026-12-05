@@ -1,0 +1,11 @@
+{
+  "name": "mi-login",
+  "id": "com.example.milogin",
+  "version": "1.0.0",
+  "build": 1,
+  "dependencies": {
+    "mi-login-native": {
+      "path": "ext/mi-login-native"
+    }
+  }
+}

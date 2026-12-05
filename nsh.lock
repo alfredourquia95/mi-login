@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "packages": [
+    {
+      "name": "mi-login-native",
+      "version": "0.1.0",
+      "path": "ext/mi-login-native",
+      "module": "mi-login-native"
+    }
+  ]
+}
