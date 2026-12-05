@@ -25,7 +25,7 @@ jobs:
 
       - name: Build APK with NSH
         run: |
-          nsh package --target android
+          nsh package --target android --abi arm64-v8a
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
