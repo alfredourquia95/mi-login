@@ -1,6 +1,6 @@
 import { signal, mount, View, Text } from "nsh";
 import { Input, Button } from "nsh/base";
-import { Auth } from "mi-login-native"; // Importa tu lógica en Rust
+import { Auth } from "mi-login-native";
 
 function LoginScreen() {
   const email = signal("");
@@ -12,20 +12,23 @@ function LoginScreen() {
     error.set(null);
     isLoading.set(true);
 
-    // Llamada a tu función de Rust
-    const result = Auth.validate(email(), password());
-
-    if (result.isErr) {
-      error.set(result.error);
-    } else {
+    try {
+      // Si la validación falla en Rust, esto lanzará un error (throw)
+      Auth.validate(email(), password());
       console.log("✅ Login validado correctamente desde Rust");
+      // Aquí podrías navegar a la siguiente pantalla o limpiar el formulario
+    } catch (e: any) {
+      // Capturamos el texto del error que viene desde Rust
+      error.set(String(e));
+    } finally {
+      // Pase lo que pase (éxito o error), quitamos el estado de carga
+      isLoading.set(false);
     }
-    
-    isLoading.set(false);
   };
 
   return (
-    <View class="flex flex-col p-6 pt-24 gap-5 bg-background h-full">
+    // Añadimos max-w-md y mx-auto para que el formulario se vea centrado y estilizado en web
+    <View class="flex flex-col p-6 pt-24 gap-5 bg-background h-full max-w-md mx-auto w-full">
       <Text class="text-3xl font-bold text-foreground mb-4">Bienvenido</Text>
       
       <View class="flex flex-col gap-2">
