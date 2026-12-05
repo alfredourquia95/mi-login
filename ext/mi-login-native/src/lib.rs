@@ -5,6 +5,7 @@ fn native(registry: &mut Registry) {
     registry.module::<Auth>();
 }
 
+#[module]
 pub struct Auth;
 
 #[module]

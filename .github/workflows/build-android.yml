@@ -13,6 +13,14 @@ jobs:
         with:
           targets: aarch64-linux-android
 
+      - name: Cache Rust dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          # Opcional: agrupa la caché bajo un identificador
+          shared-key: "nsh-android"
+          # Opcional: guarda la caché solo en la rama main (para no gastar límite en PRs)
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+
       - name: Setup Android SDK & NDK
         uses: android-actions/setup-android@v3
         with:
